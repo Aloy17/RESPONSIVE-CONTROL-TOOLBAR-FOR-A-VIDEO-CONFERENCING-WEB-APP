@@ -1,0 +1,636 @@
+/* ==========================================================================
+   MEETBAR – Phase 1: Initial Dark Video-Conferencing Toolbar Styles
+   Desktop horizontal layout using Flexbox (no CSS Grid, no fixed/absolute).
+   ========================================================================== */
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.app-body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background-color: #111317;
+  color: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Placeholder Video Stage (fills remaining height above the toolbar) */
+.meeting-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.demo-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  background-color: #262b35;
+  color: #93c5fd;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.demo-nav-link:hover {
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+.stage-placeholder {
+  color: #64748b;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Main Toolbar Container
+   ========================================================================== */
+.meetbar-toolbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: #181b20;
+  border-top: 1px solid #2a2f3a;
+  padding: 14px 20px;
+}
+
+.toolbar-section {
+  display: flex;
+  align-items: center;
+}
+
+/* Equal flexible side slots keep the center group centered in the toolbar */
+#left-group-container {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-start;
+}
+
+#center-group-container {
+  flex: 0 0 auto;
+  justify-content: center;
+}
+
+#right-group-container {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Left Group: Meeting Title and Timer
+   ========================================================================== */
+.left-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.meeting-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.meeting-timer {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: #94a3b8;
+  background-color: #232730;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Center Group: Six Control Buttons
+   ========================================================================== */
+.center-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 124px;
+  height: 46px;
+  padding: 0 10px;
+  background-color: #262b35;
+  color: #e2e8f0;
+  border: 1px solid #343b48;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.control-btn:hover {
+  background-color: #323946;
+  border-color: #475569;
+}
+
+.control-btn:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.control-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.control-label {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Right Group: Leave Button
+   ========================================================================== */
+.right-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.leave-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  background-color: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  border-radius: 10px;
+  padding: 0 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.leave-btn:hover {
+  background-color: #b91c1c;
+}
+
+.leave-btn:focus-visible {
+  outline: 2px solid #fca5a5;
+  outline-offset: 2px;
+}
+
+/* Error fallback styling if a component fails to load */
+.component-error {
+  color: #f87171;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Desktop 600px–1199px & Mobile <= 599px)
+   ========================================================================== */
+
+/* Compact Desktop / Tablet (600px to 1199px): keep 3 centred groups without overflow */
+@media (min-width: 600px) and (max-width: 1199px) {
+  .meetbar-toolbar {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .center-group {
+    max-width: 392px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 740px) {
+  .center-group {
+    max-width: 260px;
+  }
+}
+
+/* Mobile Layout (Below 600px) */
+@media (max-width: 599px) {
+  .meetbar-toolbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  /* Keep the timer visible on its own top row while hiding the meeting title */
+  #left-group-container {
+    flex: 0 0 100%;
+    justify-content: center;
+    order: 1;
+  }
+
+  .meeting-title {
+    display: none;
+  }
+
+  /* Flatten center and right wrappers so Leave joins the wrapping control row */
+  #center-group-container,
+  .center-group,
+  #right-group-container,
+  .right-group {
+    display: contents;
+  }
+
+  .control-btn {
+    order: 2;
+  }
+
+  .leave-btn {
+    order: 3;
+    height: 46px;
+  }
+}
+
+/* ==========================================================================
+   Phase 3: Flexbox Alignment Demonstrations (flexbox-demo.html)
+   ========================================================================== */
+body.demo-body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background-color: #111317;
+  color: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.demo-header {
+  background-color: #181b20;
+  border-bottom: 1px solid #2a2f3a;
+  padding: 20px 24px;
+}
+
+.demo-header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.demo-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.demo-subtitle {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.demo-main {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.demo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.demo-section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  border-bottom: 1px solid #2a2f3a;
+  padding-bottom: 8px;
+}
+
+.demo-explanation {
+  background-color: #181b20;
+  border: 1px solid #2a2f3a;
+  border-left: 4px solid #3b82f6;
+  border-radius: 8px;
+  padding: 14px 18px;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.demo-explanation code,
+.diagram-title code,
+.justify-title code,
+.demo-subtitle code {
+  background-color: #232730;
+  color: #93c5fd;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+/* ==========================================================================
+   Task 2: Main Axis & Cross Axis Diagrams (Flexbox-only, no Grid/Absolute)
+   ========================================================================== */
+.diagram-card {
+  background-color: #181b20;
+  border: 1px solid #2a2f3a;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.diagram-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+/* Horizontal Main Axis Bar */
+.axis-main-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-left: 96px;
+}
+
+.axis-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.axis-main-label {
+  color: #38bdf8;
+}
+
+.axis-cross-label {
+  color: #fbbf24;
+  text-align: center;
+}
+
+.axis-arrow-horizontal {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.axis-line-h {
+  flex: 1;
+  height: 3px;
+  background-color: #38bdf8;
+}
+
+.axis-head-right {
+  color: #38bdf8;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Stage holding vertical Cross Axis + Flexbox Container */
+.diagram-stage {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.axis-cross-bar {
+  width: 84px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.axis-arrow-vertical {
+  flex: 1;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.axis-line-v {
+  flex: 1;
+  width: 3px;
+  background-color: #fbbf24;
+}
+
+.axis-head-down {
+  color: #fbbf24;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Visual Flex Containers inside the Diagrams */
+.diagram-flex-container {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 2px dashed #475569;
+  border-radius: 10px;
+  background-color: #111317;
+  padding: 16px;
+  gap: 12px;
+}
+
+.diagram-toolbar-box {
+  justify-content: space-between;
+}
+
+.diagram-group-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #232730;
+  border: 1px solid #3b82f6;
+  text-align: center;
+}
+
+.diagram-left {
+  flex: 1 1 0;
+}
+
+.diagram-center {
+  flex: 2 1 0;
+  border-color: #38bdf8;
+}
+
+.diagram-right {
+  flex: 1 1 0;
+  border-color: #ef4444;
+}
+
+.diagram-box-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.diagram-box-meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.diagram-center-box {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.diagram-btn-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 44px;
+  background-color: #262b35;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+/* ==========================================================================
+   Task 3: justify-content Demonstrations (Identical width, count & items)
+   ========================================================================== */
+.justify-card {
+  background-color: #181b20;
+  border: 1px solid #2a2f3a;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.justify-header {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.justify-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.justify-desc {
+  font-size: 0.86rem;
+  color: #94a3b8;
+}
+
+/* Identical container dimensions and visible boundary for all 3 demos */
+.justify-container {
+  width: 100%;
+  max-width: 720px;
+  min-height: 82px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 2px solid #475569;
+  border-radius: 10px;
+  background-color: #111317;
+  padding: 14px 0;
+}
+
+.justify-space-between {
+  justify-content: space-between;
+}
+
+.justify-space-around {
+  justify-content: space-around;
+}
+
+.justify-space-evenly {
+  justify-content: space-evenly;
+}
+
+/* Identical item dimensions across all 3 demonstrations */
+.justify-item {
+  width: 80px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2563eb;
+  border: 1px solid #60a5fa;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Responsive adjustments for the demonstration page */
+@media (max-width: 599px) {
+  .demo-main {
+    padding: 20px 12px 36px;
+  }
+
+  .diagram-card,
+  .justify-card {
+    padding: 14px;
+  }
+
+  .axis-main-bar {
+    padding-left: 64px;
+  }
+
+  .axis-cross-bar {
+    width: 52px;
+  }
+
+  .diagram-toolbar-box {
+    flex-wrap: wrap;
+  }
+
+  /* Keep all 5 items on a single row with equal dimensions on 320px screens */
+  .justify-item {
+    width: 46px;
+    height: 44px;
+    font-size: 0.72rem;
+  }
+}

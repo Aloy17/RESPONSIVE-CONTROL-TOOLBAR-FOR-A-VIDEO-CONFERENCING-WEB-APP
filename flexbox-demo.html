@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEETBAR – Flexbox Alignment Demonstrations</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="demo-body">
+  <header class="demo-header">
+    <div class="demo-header-inner">
+      <div>
+        <h1 class="demo-title">MEETBAR – Flexbox Alignment Demonstrations</h1>
+        <p class="demo-subtitle">
+          Task 2 &amp; Task 3: Visualising Flexbox Axes and <code>justify-content</code> Distribution
+        </p>
+      </div>
+      <a href="index.html" class="demo-nav-link">Back to MEETBAR Toolbar</a>
+    </div>
+  </header>
+
+  <main class="demo-main">
+    <!-- ================================================================
+         Task 2: Main Axis and Cross Axis Demonstration
+         ================================================================ -->
+    <section class="demo-section" aria-labelledby="axes-heading">
+      <h2 id="axes-heading" class="demo-section-title">
+        1. Main Axis and Cross Axis Demonstration
+      </h2>
+
+      <div class="demo-explanation">
+        <p>
+          In Flexbox, the <strong>main axis</strong> is determined by the <code>flex-direction</code> property,
+          while the <strong>cross axis</strong> always runs perpendicular to the main axis.
+          When <code>flex-direction: row</code> is applied, the <strong>main axis is horizontal</strong> (left to right)
+          and the <strong>cross axis is vertical</strong> (top to bottom).
+        </p>
+      </div>
+
+      <!-- Diagram A: Main Toolbar -->
+      <article id="diagram-toolbar" class="diagram-card" aria-labelledby="diagram-a-title">
+        <h3 id="diagram-a-title" class="diagram-title">
+          Diagram A: Main Toolbar (<code>.meetbar-toolbar</code> — <code>flex-direction: row</code>)
+        </h3>
+
+        <!-- Horizontal Main Axis Arrow -->
+        <div class="axis-main-bar" aria-hidden="true">
+          <span class="axis-label axis-main-label">Main Axis (Horizontal — flex-direction: row)</span>
+          <div class="axis-arrow-horizontal">
+            <span class="axis-line-h"></span>
+            <span class="axis-head-right">&#9654;</span>
+          </div>
+        </div>
+
+        <!-- Diagram Row: Vertical Cross Axis Arrow + Toolbar Flex Container -->
+        <div class="diagram-stage">
+          <div class="axis-cross-bar" aria-hidden="true">
+            <span class="axis-label axis-cross-label">Cross Axis (Vertical)</span>
+            <div class="axis-arrow-vertical">
+              <span class="axis-line-v"></span>
+              <span class="axis-head-down">&#9660;</span>
+            </div>
+          </div>
+
+          <div class="diagram-flex-container diagram-toolbar-box">
+            <div class="diagram-group-box diagram-left">
+              <span class="diagram-box-title">Left Group</span>
+              <span class="diagram-box-meta">Title &amp; Timer</span>
+            </div>
+            <div class="diagram-group-box diagram-center">
+              <span class="diagram-box-title">Centre Group</span>
+              <span class="diagram-box-meta">6 Control Buttons</span>
+            </div>
+            <div class="diagram-group-box diagram-right">
+              <span class="diagram-box-title">Right Group</span>
+              <span class="diagram-box-meta">Leave Button</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Diagram B: Centre Group -->
+      <article id="diagram-center-group" class="diagram-card" aria-labelledby="diagram-b-title">
+        <h3 id="diagram-b-title" class="diagram-title">
+          Diagram B: Centre Group (<code>.center-group</code> — <code>flex-direction: row</code>)
+        </h3>
+
+        <!-- Horizontal Main Axis Arrow -->
+        <div class="axis-main-bar" aria-hidden="true">
+          <span class="axis-label axis-main-label">Main Axis (Horizontal — flex-direction: row)</span>
+          <div class="axis-arrow-horizontal">
+            <span class="axis-line-h"></span>
+            <span class="axis-head-right">&#9654;</span>
+          </div>
+        </div>
+
+        <!-- Diagram Row: Vertical Cross Axis Arrow + Centre Group Flex Container -->
+        <div class="diagram-stage">
+          <div class="axis-cross-bar" aria-hidden="true">
+            <span class="axis-label axis-cross-label">Cross Axis (Vertical)</span>
+            <div class="axis-arrow-vertical">
+              <span class="axis-line-v"></span>
+              <span class="axis-head-down">&#9660;</span>
+            </div>
+          </div>
+
+          <div class="diagram-flex-container diagram-center-box">
+            <div class="diagram-btn-item">Microphone</div>
+            <div class="diagram-btn-item">Camera</div>
+            <div class="diagram-btn-item">Share Screen</div>
+            <div class="diagram-btn-item">Chat</div>
+            <div class="diagram-btn-item">Participants</div>
+            <div class="diagram-btn-item">More</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         Task 3: justify-content Demonstrations
+         ================================================================ -->
+    <section class="demo-section" aria-labelledby="justify-heading">
+      <h2 id="justify-heading" class="demo-section-title">
+        2. <code>justify-content</code> Demonstrations
+      </h2>
+
+      <!-- Demonstration A: space-between -->
+      <article id="demo-space-between" class="justify-card" aria-labelledby="jc-between-title">
+        <div class="justify-header">
+          <h3 id="jc-between-title" class="justify-title">
+            Demonstration A: <code>justify-content: space-between</code>
+          </h3>
+          <p class="justify-desc">
+            The first item is flush with the start edge, the last item is flush with the end edge,
+            and remaining space is distributed equally between adjacent items.
+          </p>
+        </div>
+        <div class="justify-container justify-space-between">
+          <div class="justify-item">Item 1</div>
+          <div class="justify-item">Item 2</div>
+          <div class="justify-item">Item 3</div>
+          <div class="justify-item">Item 4</div>
+          <div class="justify-item">Item 5</div>
+        </div>
+      </article>
+
+      <!-- Demonstration B: space-around -->
+      <article id="demo-space-around" class="justify-card" aria-labelledby="jc-around-title">
+        <div class="justify-header">
+          <h3 id="jc-around-title" class="justify-title">
+            Demonstration B: <code>justify-content: space-around</code>
+          </h3>
+          <p class="justify-desc">
+            Each item receives equal space on both sides, making the outer edge spaces
+            half the size of the space between two adjacent items.
+          </p>
+        </div>
+        <div class="justify-container justify-space-around">
+          <div class="justify-item">Item 1</div>
+          <div class="justify-item">Item 2</div>
+          <div class="justify-item">Item 3</div>
+          <div class="justify-item">Item 4</div>
+          <div class="justify-item">Item 5</div>
+        </div>
+      </article>
+
+      <!-- Demonstration C: space-evenly -->
+      <article id="demo-space-evenly" class="justify-card" aria-labelledby="jc-evenly-title">
+        <div class="justify-header">
+          <h3 id="jc-evenly-title" class="justify-title">
+            Demonstration C: <code>justify-content: space-evenly</code>
+          </h3>
+          <p class="justify-desc">
+            Space between every pair of items and at both container edges is completely identical.
+          </p>
+        </div>
+        <div class="justify-container justify-space-evenly">
+          <div class="justify-item">Item 1</div>
+          <div class="justify-item">Item 2</div>
+          <div class="justify-item">Item 3</div>
+          <div class="justify-item">Item 4</div>
+          <div class="justify-item">Item 5</div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
