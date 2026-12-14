@@ -1,4 +1,9 @@
-<!-- Right Group Component: Contains the Leave meeting action button -->
+<!--
+  Right Group Component:
+  Isolates the destructive "Leave" action on the far right on desktop so users do not
+  click it by mistake while toggling mic, camera, or chat. On mobile (< 600px), CSS
+  places this button at the end of the control row via `order` while keeping its red styling.
+-->
 <div class="right-group">
   <button type="button" class="leave-btn" aria-label="Leave meeting">
     <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

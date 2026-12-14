@@ -3,7 +3,11 @@
    Desktop horizontal layout using Flexbox (no CSS Grid, no fixed/absolute).
    ========================================================================== */
 
-/* Reset & Base Styles */
+/*
+ * box-sizing: border-box includes padding and border inside an element's
+ * declared width and height. Without it, a 124px button with 1px borders
+ * would actually render 126px wide and could cause unexpected wrapping.
+ */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -59,6 +63,11 @@ body.app-body {
 
 /* ==========================================================================
    Main Toolbar Container
+   display: flex + flex-direction: row places the three sections (left,
+   centre, right) in a single horizontal row along the main axis.
+   align-items: center vertically centres all three groups on the cross axis.
+   justify-content: space-between distributes space along the main axis, while
+   gap: 16px guarantees minimum breathing room between sections without margins.
    ========================================================================== */
 .meetbar-toolbar {
   display: flex;
@@ -76,13 +85,21 @@ body.app-body {
   align-items: center;
 }
 
-/* Equal flexible side slots keep the center group centered in the toolbar */
+/*
+ * Keeping the centre group truly centred on desktop:
+ * `flex: 1 1 0` is shorthand for flex-grow: 1, flex-shrink: 1, flex-basis: 0.
+ * Starting both side containers from flex-basis: 0 and letting them grow
+ * equally (flex-grow: 1) forces #left-group-container and #right-group-container
+ * to take identical widths, which centres #center-group-container relative to
+ * the entire toolbar even though the left group has more text than Leave.
+ */
 #left-group-container {
   flex: 1 1 0;
   min-width: 0;
   justify-content: flex-start;
 }
 
+/* flex: 0 0 auto keeps the centre container sized strictly to its buttons */
 #center-group-container {
   flex: 0 0 auto;
   justify-content: center;
@@ -121,6 +138,9 @@ body.app-body {
 
 /* ==========================================================================
    Center Group: Six Control Buttons
+   flex-wrap: wrap allows the six buttons to wrap onto 2 or 3 rows on medium
+   desktop widths (600px–1199px) instead of overflowing the viewport.
+   gap: 10px spaces buttons evenly in both directions without adding margins.
    ========================================================================== */
 .center-group {
   display: flex;
@@ -130,6 +150,11 @@ body.app-body {
   gap: 10px;
 }
 
+/*
+ * Equal width (124px) and height (46px) give all six controls a uniform visual
+ * rhythm, keep multi-row wrapping aligned, and exceed the 44 x 44px minimum
+ * accessible touch-target size.
+ */
 .control-btn {
   display: inline-flex;
   align-items: center;
@@ -211,9 +236,11 @@ body.app-body {
 
 /* ==========================================================================
    Responsive Breakpoints (Desktop 600px–1199px & Mobile <= 599px)
+   Media queries adapt the toolbar across screen widths without changing HTML.
    ========================================================================== */
 
-/* Compact Desktop / Tablet (600px to 1199px): keep 3 centred groups without overflow */
+/* Compact Desktop / Tablet (600px–1199px): constrain .center-group so its
+   6 buttons wrap into 2 rows of 3, leaving room for the left and right groups */
 @media (min-width: 600px) and (max-width: 1199px) {
   .meetbar-toolbar {
     gap: 12px;
@@ -225,6 +252,7 @@ body.app-body {
   }
 }
 
+/* Narrower Tablet (600px–740px): wrap into 3 rows of 2 buttons */
 @media (min-width: 600px) and (max-width: 740px) {
   .center-group {
     max-width: 260px;
@@ -233,6 +261,7 @@ body.app-body {
 
 /* Mobile Layout (Below 600px) */
 @media (max-width: 599px) {
+  /* flex-wrap: wrap lets the timer, control buttons, and Leave button flow onto rows */
   .meetbar-toolbar {
     flex-wrap: wrap;
     justify-content: center;
@@ -240,18 +269,24 @@ body.app-body {
     padding: 12px;
   }
 
-  /* Keep the timer visible on its own top row while hiding the meeting title */
+  /* Place the timer on its own full-width top row (order: 1) */
   #left-group-container {
     flex: 0 0 100%;
     justify-content: center;
     order: 1;
   }
 
+  /* Hide the meeting title on small screens to save space, but keep the timer visible
+     so participants can still track meeting duration */
   .meeting-title {
     display: none;
   }
 
-  /* Flatten center and right wrappers so Leave joins the wrapping control row */
+  /*
+   * display: contents removes these wrapper boxes from Flexbox layout generation
+   * so the six .control-btn elements and .leave-btn become direct flex items of
+   * .meetbar-toolbar—allowing Leave to sit in the same wrapping row as More.
+   */
   #center-group-container,
   .center-group,
   #right-group-container,
@@ -259,10 +294,12 @@ body.app-body {
     display: contents;
   }
 
+  /* order changes visual placement without altering HTML DOM/keyboard order */
   .control-btn {
     order: 2;
   }
 
+  /* Higher order (3) places Leave immediately after More at the end of the controls */
   .leave-btn {
     order: 3;
     height: 46px;

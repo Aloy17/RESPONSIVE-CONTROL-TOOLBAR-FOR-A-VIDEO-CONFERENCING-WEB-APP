@@ -8,25 +8,28 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
-  <!-- Component Loader Script -->
+  <!--
+    `defer` downloads components.js in parallel with HTML parsing and executes it
+    only after the document is parsed, ensuring the three container divs exist.
+  -->
   <script src="js/components.js" defer></script>
 </head>
 <body class="app-body">
-  <!-- Video-conferencing stage placeholder -->
+  <!-- Video-conferencing stage placeholder above the bottom control bar -->
   <main class="meeting-stage" aria-label="Video conference stage">
     <p class="stage-placeholder">Video Conference Stage — Case Study No. 17: MEETBAR</p>
     <a href="flexbox-demo.html" class="demo-nav-link">Flexbox Demonstrations</a>
   </main>
 
-  <!-- Main MEETBAR Control Toolbar -->
+  <!--
+    Main MEETBAR Control Toolbar:
+    Divided into three separate groups (left, centre, right) so desktop Flexbox
+    can anchor metadata on the left, keep controls centred, and isolate Leave on the right.
+  -->
   <footer class="meetbar-toolbar" role="toolbar" aria-label="Video conference control toolbar">
-    <!-- Left Group Container -->
+    <!-- Dedicated mount containers populated dynamically by js/components.js -->
     <div id="left-group-container" class="toolbar-section"></div>
-
-    <!-- Center Group Container -->
     <div id="center-group-container" class="toolbar-section"></div>
-
-    <!-- Right Group Container -->
     <div id="right-group-container" class="toolbar-section"></div>
   </footer>
 </body>
