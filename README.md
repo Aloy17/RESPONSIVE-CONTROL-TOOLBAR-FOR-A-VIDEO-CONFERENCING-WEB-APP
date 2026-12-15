@@ -2,7 +2,7 @@
 
 ## A. Project Overview
 
-**MEETBAR** is a frontend case study that implements a dark-themed, responsive control toolbar for a video-conferencing web application using HTML5, CSS3 Flexbox, and vanilla JavaScript.
+**MEETBAR** is a frontend case study that implements a dark-themed, responsive control toolbar for a video-conferencing web application using static HTML5 and CSS3 Flexbox.
 
 **Problem it solves:** Video-conferencing toolbars must display meeting metadata (title and elapsed timer), primary meeting controls (Microphone, Camera, Share Screen, Chat, Participants, More), and a prominent Leave button without overlapping, clipping, or forcing horizontal scrolling across screen widths ranging from `320px` mobile phones to `1920px` widescreen monitors.
 
@@ -31,7 +31,6 @@
 - **HTML5**: Semantic document structure (`<main>`, `<footer>`, `<h1>`, `<time>`, `<button>`) and ARIA attributes (`role="toolbar"`, `role="group"`, `aria-label`).
 - **CSS3 & CSS Flexbox**: Dark video-conferencing interface styling and all layout alignment.
 - **Media Queries**: Breakpoint-driven responsive rules (`@media (max-width: 599px)`, `@media (min-width: 600px) and (max-width: 1199px)`, and `@media (min-width: 600px) and (max-width: 740px)`).
-- **Vanilla JavaScript & Fetch API**: Dynamically fetches and injects the three separate HTML component partials into `index.html` using `async`/`await` and `Promise.all` (JavaScript is used solely for loading components, not for layout or styling).
 
 ### Key Flexbox Properties Used
 
@@ -41,6 +40,7 @@
 - **`flex-wrap`**: Allows buttons inside `.center-group` (at `600px`–`1199px`) and `.meetbar-toolbar` (at `<= 599px`) to wrap onto additional rows instead of overflowing horizontally.
 - **`order`**: Reorders the timer (`order: 1`), control buttons (`order: 2`), and Leave button (`order: 3`) on mobile viewports (`<= 599px`) without modifying the HTML DOM.
 - **`gap`**: Provides consistent spacing between buttons and toolbar sections without relying on margins.
+- **`display: contents`** *(mobile `<= 599px`)*: Unwraps the centre and right container boxes in the Flexbox layout tree so all six control buttons and the Leave button participate directly in `.meetbar-toolbar` wrapping and `order`.
 
 ---
 
@@ -51,14 +51,8 @@ MEETBAR/
 ├── index.html
 ├── flexbox-demo.html
 ├── README.md
-├── components/
-│   ├── left-group.html
-│   ├── center-group.html
-│   └── right-group.html
 ├── css/
 │   └── style.css
-├── js/
-│   └── components.js
 ├── assets/
 │   └── icons/
 │       └── favicon.svg
@@ -73,13 +67,19 @@ MEETBAR/
     └── justify-space-evenly.png
 ```
 
-- **`index.html`**: Main application page containing the stage placeholder, a link to `flexbox-demo.html`, and the `<footer class="meetbar-toolbar">` container with three mount points.
-- **`components/`**: Holds the three modular HTML partials (`left-group.html` for title and timer, `center-group.html` for the six control buttons, and `right-group.html` for the Leave button).
+- **`index.html`**: Main application page containing the stage placeholder, a link to `flexbox-demo.html`, and the `<footer class="meetbar-toolbar">` container with the three toolbar groups (left, centre, and right).
 - **`css/`**: Contains `style.css`, which styles both the responsive toolbar and the Flexbox demonstration page.
-- **`js/`**: Contains `components.js`, which loads the three HTML partials into `index.html` using `fetch()` and `async`/`await`.
 - **`assets/`**: Stores static assets, including `assets/icons/favicon.svg`.
 - **`screenshots/`**: Stores verified browser screenshots of the toolbar at key viewports, the axis diagrams, and the `justify-content` demonstrations.
-- **`flexbox-demo.html`**: Dedicated page demonstrating Flexbox axes and `justify-content` distribution modes.
+- **`flexbox-demo.html`**: Dedicated page demonstrating Flexbox axes, `justify-content` distribution modes, and how each property maps to the MEETBAR toolbar.
+
+### The Three Logical Toolbar Groups
+
+Inside `<footer class="meetbar-toolbar">` in `index.html`, the toolbar is divided into three sections:
+
+1. **Left Group (`#left-group-container` / `.left-group`)**: Displays meeting context—the meeting title (`MCA Project Discussion`) and elapsed duration (`00:42:18` in a semantic `<time>` element). Keeping it separate allows mobile breakpoints to hide the title while keeping the timer visible.
+2. **Centre Group (`#center-group-container` / `.center-group`)**: Holds the six primary in-meeting action buttons (`Microphone`, `Camera`, `Share Screen`, `Chat`, `Participants`, `More`) with uniform `124 × 46px` dimensions and accessible labels.
+3. **Right Group (`#right-group-container` / `.right-group`)**: Isolates the destructive `Leave` action on the far right on desktop to prevent accidental clicks, while moving it after `More` on mobile via CSS `order`.
 
 ---
 
@@ -113,6 +113,8 @@ The separate [flexbox-demo.html](flexbox-demo.html) page (accessible from the `"
    - **`space-between`**: First item at the start edge, last item at the end edge, equal space between adjacent items.
    - **`space-around`**: Equal space around each item, making outer edge spaces half the size of spaces between adjacent items.
    - **`space-evenly`**: Identical spacing between all items and at both container edges.
+3. **How MEETBAR Uses These Flexbox Properties**:
+   - Maps `justify-content`, `align-items: center`, `flex: 1 1 0`, `flex-wrap: wrap`, `gap`, `display: contents`, and `order` directly to their real selectors in `index.html` and `css/style.css`.
 
 ### Axis Diagrams
 
@@ -154,22 +156,18 @@ The CSS `order` property changes **only the visual rendering order**, while the 
 
 ---
 
-## H. Testing
+## H. Testing & Verification
 
-Verified across 10 viewport widths in Playwright (headless Chromium) with `0` console errors, `0` failed network requests, and `0` overlapping controls:
+### 1. Static Code & Asset Inspection (Verified after Phases 1–4)
 
-| Viewport | Overflow | Button Dimensions (`control` / `Leave`) | Title Visible | Timer Visible | Centre Offset | Mobile Leave Order |
-| --- | --- | --- | --- | --- | --- | --- |
-| `320px` | No | `124 × 46px` / `104 × 46px` | Hidden | Yes | N/A (wrapped) | After `More` |
-| `375px` | No | `124 × 46px` / `104 × 46px` | Hidden | Yes | N/A (wrapped) | After `More` |
-| `599px` | No | `124 × 46px` / `104 × 46px` | Hidden | Yes | N/A (wrapped) | After `More` |
-| `600px` | No | `124 × 46px` / `104 × 46px` | Visible | Yes | `0px` | Right group |
-| `768px` | No | `124 × 46px` / `104 × 46px` | Visible | Yes | `0px` | Right group |
-| `1024px` | No | `124 × 46px` / `104 × 46px` | Visible | Yes | `0px` | Right group |
-| `1199px` | No | `124 × 46px` / `104 × 46px` | Visible | Yes | `0px` | Right group |
-| `1200px` | No | `124 × 46px` / `104 × 46px` | Visible | Yes | `0px` | Right group |
-| `1440px` | No | `124 × 46px` / `104 × 46px` | Visible | Yes | `0px` | Right group |
-| `1920px` | No | `124 × 46px` / `104 × 46px` | Visible | Yes | `0px` | Right group |
+- **Zero JavaScript**: Confirmed `0` `<script>` tags in `index.html` and `flexbox-demo.html`, and no `.js` files in the repository.
+- **Direct `file://` asset resolution**: Confirmed all local references (`assets/icons/favicon.svg`, `css/style.css`, cross-links between `index.html` and `flexbox-demo.html`, and all 8 `screenshots/*.png` images in `README.md`) exist on disk with `0` missing files.
+- **CSS & Responsive Rule Inspection**: Confirmed all selector hooks (`#left-group-container`, `#center-group-container`, `#right-group-container`, `.left-group`, `.center-group`, `.right-group`, `.control-btn`, `.leave-btn`), button dimensions (`124 × 46px` for `.control-btn`, `46px` height for `.leave-btn`, exceeding `44 × 44px`), desktop centring (`flex: 1 1 0` on side containers), tablet wrapping (`600px–1199px` and `600px–740px`), and mobile ordering (`<= 599px` hiding `.meeting-title` and setting `order: 1` / `2` / `3`) remain intact in `css/style.css`.
+
+### 2. Live Browser Visual Testing (Not Re-Executed After Refactor)
+
+- Live browser rendering across `320px`, `375px`, `599px`, `600px`, `768px`, `1024px`, `1200px`, `1440px`, and `1920px` was **not executed** in this environment because neither Chrome remote debugging nor a Playwright browser binary was installed.
+- The screenshots in `screenshots/` were captured prior to the Phases 1–4 simplification; because the toolbar HTML structure, classes, IDs, and CSS layout rules were preserved without design changes, visual behaviour is expected to match, though a manual browser check across viewports is recommended before final submission.
 
 ---
 
@@ -183,15 +181,8 @@ Using Flexbox properties (`justify-content`, `align-items`, `flex-grow`, `flex-w
 
 ## J. How to Run
 
-Because `js/components.js` uses the browser `fetch()` API to load the HTML partials from `components/`, the project **must be served over an HTTP development server** (opening `index.html` directly via `file://` will be blocked by browser CORS rules).
+Open `index.html` directly in any web browser (no local server or build step is required):
 
-1. Open a terminal in the `MEETBAR/` directory:
-   ```bash
-   cd MEETBAR
-   ```
-2. Start a local HTTP server (for example, using Python):
-   ```bash
-   python3 -m http.server 8080
-   ```
-3. Open `http://localhost:8080` in your browser.
-4. Click **Flexbox Demonstrations** (or visit `http://localhost:8080/flexbox-demo.html`) to view the axis diagrams and `justify-content` examples.
+1. Double-click `index.html` (or open it via **File → Open File…** in your browser using `file://`).
+2. Click **Flexbox Demonstrations** on the stage to open `flexbox-demo.html` and view the axis diagrams, `justify-content` examples, and MEETBAR property mapping.
+3. *(Optional)* If you prefer serving over HTTP, run `python3 -m http.server 8080` in `MEETBAR/` and visit `http://localhost:8080`.

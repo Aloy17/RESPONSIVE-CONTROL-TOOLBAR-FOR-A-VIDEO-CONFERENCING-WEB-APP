@@ -34,10 +34,15 @@
 
       <div class="demo-explanation">
         <p>
-          In Flexbox, the <strong>main axis</strong> is determined by the <code>flex-direction</code> property,
-          while the <strong>cross axis</strong> always runs perpendicular to the main axis.
-          When <code>flex-direction: row</code> is applied, the <strong>main axis is horizontal</strong> (left to right)
-          and the <strong>cross axis is vertical</strong> (top to bottom).
+          In Flexbox, the <strong>main axis</strong> is determined by <code>flex-direction</code>,
+          and the <strong>cross axis</strong> always runs perpendicular to it.
+          With <code>flex-direction: row</code> (used in the toolbar), the <strong>main axis is horizontal</strong>
+          and the <strong>cross axis is vertical</strong>; if you switch to <code>flex-direction: column</code>
+          (used on <code>body.app-body</code>), the axes swap so the main axis becomes vertical.
+        </p>
+        <p style="margin-top: 8px;">
+          <strong><code>justify-content</code></strong> always aligns and distributes space along the <strong>main axis</strong>,
+          while <strong><code>align-items</code></strong> always aligns items along the <strong>cross axis</strong>.
         </p>
       </div>
 
@@ -189,6 +194,51 @@
           <div class="justify-item">Item 5</div>
         </div>
       </article>
+    </section>
+
+    <!-- ================================================================
+         Connection to the Actual MEETBAR Toolbar
+         Maps each Flexbox property back to its real role in index.html / style.css.
+         ================================================================ -->
+    <section class="demo-section" aria-labelledby="toolbar-connection-heading">
+      <h2 id="toolbar-connection-heading" class="demo-section-title">
+        3. How MEETBAR Uses These Flexbox Properties
+      </h2>
+
+      <ul class="toolbar-map-list">
+        <li class="toolbar-map-item">
+          <strong><code>justify-content</code> (Main Axis positioning):</strong>
+          <code>.meetbar-toolbar</code> uses <code>justify-content: space-between</code> on desktop to separate the three sections,
+          while <code>#left-group-container</code> (<code>flex-start</code>), <code>#center-group-container</code> (<code>center</code>),
+          and <code>#right-group-container</code> (<code>flex-end</code>) align their contents within each slot.
+        </li>
+        <li class="toolbar-map-item">
+          <strong><code>align-items: center</code> (Cross Axis alignment):</strong>
+          Vertically centres the meeting title, timer, control buttons, and Leave button inside <code>.meetbar-toolbar</code>,
+          <code>.toolbar-section</code>, <code>.left-group</code>, <code>.center-group</code>, and <code>.right-group</code>.
+        </li>
+        <li class="toolbar-map-item">
+          <strong><code>flex: 1 1 0</code> (True horizontal centring):</strong>
+          Gives <code>#left-group-container</code> and <code>#right-group-container</code> equal flexible widths on desktop
+          so <code>#center-group-container</code> (<code>flex: 0 0 auto</code>) stays dead-centre in the toolbar.
+        </li>
+        <li class="toolbar-map-item">
+          <strong><code>flex-wrap: wrap</code> (Responsive multi-row flow):</strong>
+          Lets <code>.center-group</code> wrap its six buttons into 2 or 3 rows on tablet widths (<code>600px–1199px</code>),
+          and lets <code>.meetbar-toolbar</code> wrap the timer, controls, and Leave button cleanly on mobile (<code>&lt;= 599px</code>).
+        </li>
+        <li class="toolbar-map-item">
+          <strong><code>gap</code> (Consistent spacing):</strong>
+          Maintains breathing room between toolbar sections (<code>16px</code>), control buttons (<code>10px</code>),
+          and button icons/labels (<code>6px</code>–<code>8px</code>) without extra margin rules.
+        </li>
+        <li class="toolbar-map-item">
+          <strong><code>display: contents</code> &amp; <code>order</code> (Mobile reordering):</strong>
+          Below <code>600px</code>, <code>display: contents</code> unwraps the middle and right group boxes so all buttons become
+          direct flex items of <code>.meetbar-toolbar</code>, letting <code>order: 1</code> (timer), <code>order: 2</code> (controls),
+          and <code>order: 3</code> (Leave) reorder the layout visually without changing HTML.
+        </li>
+      </ul>
     </section>
   </main>
 </body>
